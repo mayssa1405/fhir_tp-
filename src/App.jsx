@@ -1,12 +1,12 @@
 import { useState } from 'react'
-// import reactLogo from './assets/react.svg'
-// import viteLogo from '/vite.svg'
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
 import './App.css'
-import PatientList from "./components/PatientList";
 import Sidebar from "./components/layout/Sidebar";
 import Topbar from "./components/layout/Topbar";
 import Dashboard from "./pages/Dashboard";
 import Analytics from "./pages/Analytics";
+import PatientDetail from "./pages/PatientDetail";
+import SearchPage from "./pages/SearchPage";
 
 function App() {
   // const [count, setCount] = useState(0)
@@ -40,16 +40,27 @@ function App() {
   //   </>
   // );
   
-  const [view, setView] = useState("patients");
+  const [view, setView] = useState("dashboard");
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
-      <Sidebar onSelect={setView} />
-      <div className="flex flex-col flex-1">
-        <Topbar />
-        {view === "patients" ? <Dashboard /> : <Analytics />}
+    <Router>
+      <div className="flex min-h-screen bg-gray-50 dark:bg-gray-900">
+        <Sidebar onSelect={setView} currentView={view} />
+        <div className="flex flex-col flex-1">
+          <Topbar />
+          <main className="flex-1 overflow-auto p-4 md:p-6">
+            <Routes>
+              <Route path="/" element={<Navigate to="/dashboard" replace />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/analytics" element={<Analytics />} />
+              <Route path="/search" element={<SearchPage />} />
+              <Route path="/patient/:patientId" element={<PatientDetail />} />
+              <Route path="/patients" element={<Dashboard />} />
+            </Routes>
+          </main>
+        </div>
       </div>
-    </div>
+    </Router>
   );
 }
 
